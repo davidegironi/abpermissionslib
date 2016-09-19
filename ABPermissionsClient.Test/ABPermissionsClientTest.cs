@@ -120,7 +120,7 @@ namespace AB.Permissions.Test
             {
                 applications_name = "Test_App1"
             });
-            applications_id = applications_id = _modelminiUGP.Applications.FirstOrDefault(r => r.applications_name == "Test_App1").applications_id;
+            applications_id = _modelminiUGP.Applications.FirstOrDefault(r => r.applications_name == "Test_App1").applications_id;
             _modelminiUGP.Modules.Add(new ugp_module()
             {
                 applications_id = applications_id,
