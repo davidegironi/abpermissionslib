@@ -1,5 +1,5 @@
-﻿using AB.Permissions.Test.UGPModel;
-using AB.Permissions.Test.UGPModel.Entity;
+﻿using AB.ModelMini.UGP;
+using AB.ModelMini.UGP.Entity;
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
@@ -11,12 +11,12 @@ namespace AB.Permissions.Test
     [TestFixture]
     public partial class ABPermissionsClientTest
     {
-        ABUGPModel ugpmodel;
+        ABModelMiniUGP ugpmodel;
         ABPermissionsClient permissionsclient;
 
         public ABPermissionsClientTest()
         {
-            ugpmodel = new ABUGPModel(ConfigurationManager.AppSettings["ugpConnectionString"]);
+            ugpmodel = new ABModelMiniUGP(ConfigurationManager.AppSettings["ugpConnectionString"]);
             permissionsclient = new ABPermissionsClient(ConfigurationManager.AppSettings["permissionsConnectionString"]);
 
             //add users and groups
