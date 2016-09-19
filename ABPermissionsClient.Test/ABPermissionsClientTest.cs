@@ -11,149 +11,149 @@ namespace AB.Permissions.Test
     [TestFixture]
     public partial class ABPermissionsClientTest
     {
-        ABModelMiniUGP ugpmodel;
+        ABModelMiniUGP _modelminiUGP;
         ABPermissionsClient permissionsclient;
 
         public ABPermissionsClientTest()
         {
-            ugpmodel = new ABModelMiniUGP(ConfigurationManager.AppSettings["ugpConnectionString"]);
+            _modelminiUGP = new ABModelMiniUGP(ConfigurationManager.AppSettings["modelminiugpConnectionString"]);
             permissionsclient = new ABPermissionsClient(ConfigurationManager.AppSettings["permissionsConnectionString"]);
 
             //add users and groups
             try
             {
-                ugpmodel.Groups.Add(new ugp_group() { groups_name = "Test_Group1" });
+                _modelminiUGP.Groups.Add(new ugp_group() { groups_name = "Test_Group1" });
             }
             catch { }
             try
             {
-                ugpmodel.Groups.Add(new ugp_group() { groups_name = "Test_Group2" });
+                _modelminiUGP.Groups.Add(new ugp_group() { groups_name = "Test_Group2" });
             }
             catch { }
             try
             {
-                ugpmodel.Groups.Add(new ugp_group() { groups_name = "Test_Group3" });
+                _modelminiUGP.Groups.Add(new ugp_group() { groups_name = "Test_Group3" });
             }
             catch { }
             try
             {
-                ugpmodel.Groups.Add(new ugp_group() { groups_name = "Test_Group4" });
+                _modelminiUGP.Groups.Add(new ugp_group() { groups_name = "Test_Group4" });
             }
             catch { }
 
             try
             {
-                ugpmodel.Users.Add(new ugp_user() { users_username = "Test_User1", users_displayname = "Test User1" });
+                _modelminiUGP.Users.Add(new ugp_user() { users_username = "Test_User1", users_displayname = "Test User1" });
             }
             catch { }
             try
             {
-                ugpmodel.Users.Add(new ugp_user() { users_username = "Test_User2", users_displayname = "Test User2" });
+                _modelminiUGP.Users.Add(new ugp_user() { users_username = "Test_User2", users_displayname = "Test User2" });
             }
             catch { }
             try
             {
-                ugpmodel.Users.Add(new ugp_user() { users_username = "Test_User3", users_displayname = "Test User3" });
+                _modelminiUGP.Users.Add(new ugp_user() { users_username = "Test_User3", users_displayname = "Test User3" });
             }
             catch { }
 
             int groups_id = -1;
             int users_id = -1;
-            groups_id = ugpmodel.Groups.FirstOrDefault(q => q.groups_name == "Test_Group1").groups_id;
-            ugpmodel.Groups2Groups.Remove(ugpmodel.Groups2Groups.List(r => r.groups_id == groups_id).ToArray());
-            groups_id = ugpmodel.Groups.FirstOrDefault(q => q.groups_name == "Test_Group2").groups_id;
-            ugpmodel.Groups2Groups.Remove(ugpmodel.Groups2Groups.List(r => r.groups_id == groups_id).ToArray());
-            groups_id = ugpmodel.Groups.FirstOrDefault(q => q.groups_name == "Test_Group3").groups_id;
-            ugpmodel.Groups2Groups.Remove(ugpmodel.Groups2Groups.List(r => r.groups_id == groups_id).ToArray());
-            groups_id = ugpmodel.Groups.FirstOrDefault(q => q.groups_name == "Test_Group4").groups_id;
-            ugpmodel.Groups2Groups.Remove(ugpmodel.Groups2Groups.List(r => r.groups_id == groups_id).ToArray());
-            users_id = ugpmodel.Users.FirstOrDefault(q => q.users_username == "Test_User1").users_id;
-            ugpmodel.Users2Groups.Remove(ugpmodel.Users2Groups.List(r => r.users_id == users_id).ToArray());
-            users_id = ugpmodel.Users.FirstOrDefault(q => q.users_username == "Test_User2").users_id;
-            ugpmodel.Users2Groups.Remove(ugpmodel.Users2Groups.List(r => r.users_id == users_id).ToArray());
-            users_id = ugpmodel.Users.FirstOrDefault(q => q.users_username == "Test_User3").users_id;
-            ugpmodel.Users2Groups.Remove(ugpmodel.Users2Groups.List(r => r.users_id == users_id).ToArray());
+            groups_id = _modelminiUGP.Groups.FirstOrDefault(q => q.groups_name == "Test_Group1").groups_id;
+            _modelminiUGP.Groups2Groups.Remove(_modelminiUGP.Groups2Groups.List(r => r.groups_id == groups_id).ToArray());
+            groups_id = _modelminiUGP.Groups.FirstOrDefault(q => q.groups_name == "Test_Group2").groups_id;
+            _modelminiUGP.Groups2Groups.Remove(_modelminiUGP.Groups2Groups.List(r => r.groups_id == groups_id).ToArray());
+            groups_id = _modelminiUGP.Groups.FirstOrDefault(q => q.groups_name == "Test_Group3").groups_id;
+            _modelminiUGP.Groups2Groups.Remove(_modelminiUGP.Groups2Groups.List(r => r.groups_id == groups_id).ToArray());
+            groups_id = _modelminiUGP.Groups.FirstOrDefault(q => q.groups_name == "Test_Group4").groups_id;
+            _modelminiUGP.Groups2Groups.Remove(_modelminiUGP.Groups2Groups.List(r => r.groups_id == groups_id).ToArray());
+            users_id = _modelminiUGP.Users.FirstOrDefault(q => q.users_username == "Test_User1").users_id;
+            _modelminiUGP.Users2Groups.Remove(_modelminiUGP.Users2Groups.List(r => r.users_id == users_id).ToArray());
+            users_id = _modelminiUGP.Users.FirstOrDefault(q => q.users_username == "Test_User2").users_id;
+            _modelminiUGP.Users2Groups.Remove(_modelminiUGP.Users2Groups.List(r => r.users_id == users_id).ToArray());
+            users_id = _modelminiUGP.Users.FirstOrDefault(q => q.users_username == "Test_User3").users_id;
+            _modelminiUGP.Users2Groups.Remove(_modelminiUGP.Users2Groups.List(r => r.users_id == users_id).ToArray());
 
             try
             {
-                ugpmodel.Groups2Groups.Add(new ugp_groups2group()
+                _modelminiUGP.Groups2Groups.Add(new ugp_groups2group()
                 {
-                    groups_id = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group1").groups_id,
-                    groups_id_members = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id
+                    groups_id = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group1").groups_id,
+                    groups_id_members = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id
                 });
             }
             catch { }
             try
             {
-                ugpmodel.Groups2Groups.Add(new ugp_groups2group()
+                _modelminiUGP.Groups2Groups.Add(new ugp_groups2group()
                 {
-                    groups_id = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id,
-                    groups_id_members = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group3").groups_id
+                    groups_id = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id,
+                    groups_id_members = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group3").groups_id
                 });
             }
             catch { }
 
             try
             {
-                ugpmodel.Users2Groups.Add(new ugp_users2group()
+                _modelminiUGP.Users2Groups.Add(new ugp_users2group()
                 {
-                    users_id = ugpmodel.Users.FirstOrDefault(r => r.users_username == "Test_User2").users_id,
-                    groups_id = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id
+                    users_id = _modelminiUGP.Users.FirstOrDefault(r => r.users_username == "Test_User2").users_id,
+                    groups_id = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id
                 });
             }
             catch { }
 
             //remove permissions
-            ugpmodel.Permissions.Remove(ugpmodel.Permissions.List(r => r.permissions_name == "Test_A1M2Perm2").ToArray());
-            ugpmodel.Permissions.Remove(ugpmodel.Permissions.List(r => r.permissions_name == "Test_A1M2Perm1").ToArray());
-            ugpmodel.Modules.Remove(ugpmodel.Modules.List(r => r.modules_name == "Test_A1Module2").ToArray());
-            ugpmodel.Permissions.Remove(ugpmodel.Permissions.List(r => r.permissions_name == "Test_A1M1Perm3").ToArray());
-            ugpmodel.Permissions.Remove(ugpmodel.Permissions.List(r => r.permissions_name == "Test_A1M1Perm2").ToArray());
-            ugpmodel.Permissions.Remove(ugpmodel.Permissions.List(r => r.permissions_name == "Test_A1M1Perm1").ToArray());
-            ugpmodel.Modules.Remove(ugpmodel.Modules.List(r => r.modules_name == "Test_A1Module1").ToArray());
-            ugpmodel.Applications.Remove(ugpmodel.Applications.List(r => r.applications_name == "Test_App1").ToArray());
+            _modelminiUGP.Permissions.Remove(_modelminiUGP.Permissions.List(r => r.permissions_name == "Test_A1M2Perm2").ToArray());
+            _modelminiUGP.Permissions.Remove(_modelminiUGP.Permissions.List(r => r.permissions_name == "Test_A1M2Perm1").ToArray());
+            _modelminiUGP.Modules.Remove(_modelminiUGP.Modules.List(r => r.modules_name == "Test_A1Module2").ToArray());
+            _modelminiUGP.Permissions.Remove(_modelminiUGP.Permissions.List(r => r.permissions_name == "Test_A1M1Perm3").ToArray());
+            _modelminiUGP.Permissions.Remove(_modelminiUGP.Permissions.List(r => r.permissions_name == "Test_A1M1Perm2").ToArray());
+            _modelminiUGP.Permissions.Remove(_modelminiUGP.Permissions.List(r => r.permissions_name == "Test_A1M1Perm1").ToArray());
+            _modelminiUGP.Modules.Remove(_modelminiUGP.Modules.List(r => r.modules_name == "Test_A1Module1").ToArray());
+            _modelminiUGP.Applications.Remove(_modelminiUGP.Applications.List(r => r.applications_name == "Test_App1").ToArray());
 
             //add permissions
             int applications_id = -1;
             int modules_id = -1;
-            ugpmodel.Applications.Add(new ugp_application()
+            _modelminiUGP.Applications.Add(new ugp_application()
             {
                 applications_name = "Test_App1"
             });
-            applications_id = applications_id = ugpmodel.Applications.FirstOrDefault(r => r.applications_name == "Test_App1").applications_id;
-            ugpmodel.Modules.Add(new ugp_module()
+            applications_id = applications_id = _modelminiUGP.Applications.FirstOrDefault(r => r.applications_name == "Test_App1").applications_id;
+            _modelminiUGP.Modules.Add(new ugp_module()
             {
                 applications_id = applications_id,
                 modules_name = "Test_A1Module1"
             });
-            modules_id = ugpmodel.Modules.FirstOrDefault(r => r.applications_id == applications_id && r.modules_name == "Test_A1Module1").modules_id;
-            ugpmodel.Permissions.Add(new ugp_permission()
+            modules_id = _modelminiUGP.Modules.FirstOrDefault(r => r.applications_id == applications_id && r.modules_name == "Test_A1Module1").modules_id;
+            _modelminiUGP.Permissions.Add(new ugp_permission()
             {
                 modules_id = modules_id,
                 permissions_name = "Test_A1M1Perm1"
             });
-            ugpmodel.Permissions.Add(new ugp_permission()
+            _modelminiUGP.Permissions.Add(new ugp_permission()
             {
                 modules_id = modules_id,
                 permissions_name = "Test_A1M1Perm2"
             });
-            ugpmodel.Permissions.Add(new ugp_permission()
+            _modelminiUGP.Permissions.Add(new ugp_permission()
             {
                 modules_id = modules_id,
                 permissions_name = "Test_A1M1Perm3"
             });
-            ugpmodel.Modules.Add(new ugp_module()
+            _modelminiUGP.Modules.Add(new ugp_module()
             {
                 applications_id = applications_id,
                 modules_name = "Test_A1Module2"
             });
-            modules_id = ugpmodel.Modules.FirstOrDefault(r => r.applications_id == applications_id && r.modules_name == "Test_A1Module2").modules_id;
-            ugpmodel.Permissions.Add(new ugp_permission()
+            modules_id = _modelminiUGP.Modules.FirstOrDefault(r => r.applications_id == applications_id && r.modules_name == "Test_A1Module2").modules_id;
+            _modelminiUGP.Permissions.Add(new ugp_permission()
             {
                 modules_id = modules_id,
                 permissions_name = "Test_A1M2Perm1"
             });
-            ugpmodel.Permissions.Add(new ugp_permission()
+            _modelminiUGP.Permissions.Add(new ugp_permission()
             {
                 modules_id = modules_id,
                 permissions_name = "Test_A1M2Perm2"
@@ -226,10 +226,10 @@ namespace AB.Permissions.Test
         [Test]
         public void CheckPermission1()
         {
-            int permissions_id = ugpmodel.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm1").permissions_id;
-            int users_id1 = ugpmodel.Users.FirstOrDefault(r => r.users_username == "Test_User1").users_id;
+            int permissions_id = _modelminiUGP.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm1").permissions_id;
+            int users_id1 = _modelminiUGP.Users.FirstOrDefault(r => r.users_username == "Test_User1").users_id;
 
-            ugpmodel.PermissionsMembers.Remove(ugpmodel.PermissionsMembers.List(r => r.permissions_id == permissions_id).ToArray());
+            _modelminiUGP.PermissionsMembers.Remove(_modelminiUGP.PermissionsMembers.List(r => r.permissions_id == permissions_id).ToArray());
 
             ugp_permissionsmember permissionsmembers1 = new ugp_permissionsmember()
             {
@@ -246,28 +246,28 @@ namespace AB.Permissions.Test
                 permissionsmembers_allowdeny = 0
             };
 
-            ugpmodel.PermissionsMembers.Add(permissionsmembers1);
+            _modelminiUGP.PermissionsMembers.Add(permissionsmembers1);
             Assert.IsTrue(permissionsclient.CheckPermission(users_id1, permissions_id));
 
-            ugpmodel.PermissionsMembers.Add(permissionsmembers2);
+            _modelminiUGP.PermissionsMembers.Add(permissionsmembers2);
             Assert.IsFalse(permissionsclient.CheckPermission(users_id1, permissions_id));
 
-            ugpmodel.PermissionsMembers.Remove(permissionsmembers1);
-            ugpmodel.PermissionsMembers.Remove(permissionsmembers2);
+            _modelminiUGP.PermissionsMembers.Remove(permissionsmembers1);
+            _modelminiUGP.PermissionsMembers.Remove(permissionsmembers2);
         }
 
         [Test]
         public void CheckPermission2()
         {
-            int permissions_id = ugpmodel.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm1").permissions_id;
-            int users_id1 = ugpmodel.Users.FirstOrDefault(r => r.users_username == "Test_User1").users_id;
-            int users_id2 = ugpmodel.Users.FirstOrDefault(r => r.users_username == "Test_User2").users_id;
-            int groups_id1 = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group1").groups_id;
-            int groups_id2 = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id;
-            int groups_id3 = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group3").groups_id;
-            int groups_id4 = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group4").groups_id;
+            int permissions_id = _modelminiUGP.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm1").permissions_id;
+            int users_id1 = _modelminiUGP.Users.FirstOrDefault(r => r.users_username == "Test_User1").users_id;
+            int users_id2 = _modelminiUGP.Users.FirstOrDefault(r => r.users_username == "Test_User2").users_id;
+            int groups_id1 = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group1").groups_id;
+            int groups_id2 = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id;
+            int groups_id3 = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group3").groups_id;
+            int groups_id4 = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group4").groups_id;
 
-            ugpmodel.PermissionsMembers.Remove(ugpmodel.PermissionsMembers.List(r => r.permissions_id == permissions_id).ToArray());
+            _modelminiUGP.PermissionsMembers.Remove(_modelminiUGP.PermissionsMembers.List(r => r.permissions_id == permissions_id).ToArray());
 
             ugp_permissionsmember permissionsmembers1 = new ugp_permissionsmember()
             {
@@ -283,8 +283,8 @@ namespace AB.Permissions.Test
                 groups_id = groups_id1,
                 permissionsmembers_allowdeny = 1
             };
-            ugpmodel.PermissionsMembers.Add(permissionsmembers1);
-            ugpmodel.PermissionsMembers.Add(permissionsmembers2);
+            _modelminiUGP.PermissionsMembers.Add(permissionsmembers1);
+            _modelminiUGP.PermissionsMembers.Add(permissionsmembers2);
             Assert.IsFalse(permissionsclient.CheckPermission(users_id2, permissions_id));
 
             ugp_permissionsmember permissionsmembers3 = new ugp_permissionsmember()
@@ -294,7 +294,7 @@ namespace AB.Permissions.Test
                 groups_id = groups_id4,
                 permissionsmembers_allowdeny = 1
             };
-            ugpmodel.PermissionsMembers.Add(permissionsmembers3);
+            _modelminiUGP.PermissionsMembers.Add(permissionsmembers3);
             Assert.IsFalse(permissionsclient.CheckPermission(users_id2, permissions_id));
 
             ugp_permissionsmember permissionsmembers4 = new ugp_permissionsmember()
@@ -304,26 +304,26 @@ namespace AB.Permissions.Test
                 groups_id = groups_id3,
                 permissionsmembers_allowdeny = 1
             };
-            ugpmodel.PermissionsMembers.Add(permissionsmembers4);
+            _modelminiUGP.PermissionsMembers.Add(permissionsmembers4);
             Assert.IsTrue(permissionsclient.CheckPermission(users_id2, permissions_id));
 
-            ugpmodel.PermissionsMembers.Remove(permissionsmembers1);
-            ugpmodel.PermissionsMembers.Remove(permissionsmembers2);
-            ugpmodel.PermissionsMembers.Remove(permissionsmembers3);
-            ugpmodel.PermissionsMembers.Remove(permissionsmembers4);
+            _modelminiUGP.PermissionsMembers.Remove(permissionsmembers1);
+            _modelminiUGP.PermissionsMembers.Remove(permissionsmembers2);
+            _modelminiUGP.PermissionsMembers.Remove(permissionsmembers3);
+            _modelminiUGP.PermissionsMembers.Remove(permissionsmembers4);
         }
 
         [Test]
         public void CheckPermission3()
         {
-            int permissions_id = ugpmodel.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm1").permissions_id;
-            int users_id1 = ugpmodel.Users.FirstOrDefault(r => r.users_username == "Test_User1").users_id;
-            int users_id2 = ugpmodel.Users.FirstOrDefault(r => r.users_username == "Test_User2").users_id;
-            int groups_id2 = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id;
-            int groups_id3 = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group3").groups_id;
-            int groups_id4 = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group4").groups_id;
+            int permissions_id = _modelminiUGP.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm1").permissions_id;
+            int users_id1 = _modelminiUGP.Users.FirstOrDefault(r => r.users_username == "Test_User1").users_id;
+            int users_id2 = _modelminiUGP.Users.FirstOrDefault(r => r.users_username == "Test_User2").users_id;
+            int groups_id2 = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id;
+            int groups_id3 = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group3").groups_id;
+            int groups_id4 = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group4").groups_id;
 
-            ugpmodel.PermissionsMembers.Remove(ugpmodel.PermissionsMembers.List(r => r.permissions_id == permissions_id).ToArray());
+            _modelminiUGP.PermissionsMembers.Remove(_modelminiUGP.PermissionsMembers.List(r => r.permissions_id == permissions_id).ToArray());
 
             ugp_permissionsmember permissionsmembers1 = new ugp_permissionsmember()
             {
@@ -346,30 +346,30 @@ namespace AB.Permissions.Test
                 groups_id = groups_id2,
                 permissionsmembers_allowdeny = 0
             };
-            ugpmodel.PermissionsMembers.Add(permissionsmembers1);
-            ugpmodel.PermissionsMembers.Add(permissionsmembers2);
-            ugpmodel.PermissionsMembers.Add(permissionsmembers3);
+            _modelminiUGP.PermissionsMembers.Add(permissionsmembers1);
+            _modelminiUGP.PermissionsMembers.Add(permissionsmembers2);
+            _modelminiUGP.PermissionsMembers.Add(permissionsmembers3);
             Assert.IsFalse(permissionsclient.CheckPermission(users_id1, permissions_id));
 
-            ugpmodel.PermissionsMembers.Remove(permissionsmembers1);
-            ugpmodel.PermissionsMembers.Remove(permissionsmembers2);
-            ugpmodel.PermissionsMembers.Remove(permissionsmembers3);
+            _modelminiUGP.PermissionsMembers.Remove(permissionsmembers1);
+            _modelminiUGP.PermissionsMembers.Remove(permissionsmembers2);
+            _modelminiUGP.PermissionsMembers.Remove(permissionsmembers3);
         }
 
         [Test]
         public void GetUserPermissions1()
         {
-            int modules_id1 = ugpmodel.Modules.FirstOrDefault(r => r.modules_name == "Test_A1Module1").modules_id;
-            int modules_id2 = ugpmodel.Modules.FirstOrDefault(r => r.modules_name == "Test_A1Module2").modules_id;
-            int permissions_id1 = ugpmodel.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm1").permissions_id;
-            int permissions_id2 = ugpmodel.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm2").permissions_id;
-            int users_id1 = ugpmodel.Users.FirstOrDefault(r => r.users_username == "Test_User1").users_id;
-            int users_id2 = ugpmodel.Users.FirstOrDefault(r => r.users_username == "Test_User2").users_id;
-            int groups_id2 = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id;
-            int groups_id3 = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group3").groups_id;
+            int modules_id1 = _modelminiUGP.Modules.FirstOrDefault(r => r.modules_name == "Test_A1Module1").modules_id;
+            int modules_id2 = _modelminiUGP.Modules.FirstOrDefault(r => r.modules_name == "Test_A1Module2").modules_id;
+            int permissions_id1 = _modelminiUGP.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm1").permissions_id;
+            int permissions_id2 = _modelminiUGP.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm2").permissions_id;
+            int users_id1 = _modelminiUGP.Users.FirstOrDefault(r => r.users_username == "Test_User1").users_id;
+            int users_id2 = _modelminiUGP.Users.FirstOrDefault(r => r.users_username == "Test_User2").users_id;
+            int groups_id2 = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id;
+            int groups_id3 = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group3").groups_id;
 
-            ugpmodel.PermissionsMembers.Remove(ugpmodel.PermissionsMembers.List(r => r.permissions_id == permissions_id1).ToArray());
-            ugpmodel.PermissionsMembers.Remove(ugpmodel.PermissionsMembers.List(r => r.permissions_id == permissions_id2).ToArray());
+            _modelminiUGP.PermissionsMembers.Remove(_modelminiUGP.PermissionsMembers.List(r => r.permissions_id == permissions_id1).ToArray());
+            _modelminiUGP.PermissionsMembers.Remove(_modelminiUGP.PermissionsMembers.List(r => r.permissions_id == permissions_id2).ToArray());
 
             ugp_permissionsmember permissionsmembers1 = new ugp_permissionsmember()
             {
@@ -393,35 +393,35 @@ namespace AB.Permissions.Test
                 permissionsmembers_allowdeny = 1
             };
 
-            ugpmodel.PermissionsMembers.Add(permissionsmembers1);
-            ugpmodel.PermissionsMembers.Add(permissionsmembers2);
-            ugpmodel.PermissionsMembers.Add(permissionsmembers3);
+            _modelminiUGP.PermissionsMembers.Add(permissionsmembers1);
+            _modelminiUGP.PermissionsMembers.Add(permissionsmembers2);
+            _modelminiUGP.PermissionsMembers.Add(permissionsmembers3);
 
             Assert.IsFalse(permissionsclient.GetUserPermissions(users_id1, modules_id1).Contains("Test_A1M1Perm1"));
             Assert.IsFalse(permissionsclient.GetUserPermissions(users_id1, modules_id2).Contains("Test_A1M1Perm2"));
             Assert.IsTrue(permissionsclient.GetUserPermissions(users_id2, modules_id1).Contains("Test_A1M1Perm2"));
             Assert.IsFalse(permissionsclient.GetUserPermissions(users_id2, modules_id2).Contains("Test_A1M1Perm2"));
 
-            ugpmodel.PermissionsMembers.Remove(permissionsmembers1);
-            ugpmodel.PermissionsMembers.Remove(permissionsmembers2);
-            ugpmodel.PermissionsMembers.Remove(permissionsmembers3);
+            _modelminiUGP.PermissionsMembers.Remove(permissionsmembers1);
+            _modelminiUGP.PermissionsMembers.Remove(permissionsmembers2);
+            _modelminiUGP.PermissionsMembers.Remove(permissionsmembers3);
         }
 
         [Test]
         public void GetUserPermissions2()
         {
-            int modules_id1 = ugpmodel.Modules.FirstOrDefault(r => r.modules_name == "Test_A1Module1").modules_id;
-            int permissions_id1 = ugpmodel.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm1").permissions_id;
-            int permissions_id2 = ugpmodel.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm2").permissions_id;
-            int permissions_id3 = ugpmodel.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm3").permissions_id;
-            int users_id2 = ugpmodel.Users.FirstOrDefault(r => r.users_username == "Test_User2").users_id;
-            int groups_id1 = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group1").groups_id;
-            int groups_id3 = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group3").groups_id;
-            int groups_id2 = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id;
+            int modules_id1 = _modelminiUGP.Modules.FirstOrDefault(r => r.modules_name == "Test_A1Module1").modules_id;
+            int permissions_id1 = _modelminiUGP.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm1").permissions_id;
+            int permissions_id2 = _modelminiUGP.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm2").permissions_id;
+            int permissions_id3 = _modelminiUGP.Permissions.FirstOrDefault(r => r.permissions_name == "Test_A1M1Perm3").permissions_id;
+            int users_id2 = _modelminiUGP.Users.FirstOrDefault(r => r.users_username == "Test_User2").users_id;
+            int groups_id1 = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group1").groups_id;
+            int groups_id3 = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group3").groups_id;
+            int groups_id2 = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id;
 
-            ugpmodel.PermissionsMembers.Remove(ugpmodel.PermissionsMembers.List(r => r.permissions_id == permissions_id1).ToArray());
-            ugpmodel.PermissionsMembers.Remove(ugpmodel.PermissionsMembers.List(r => r.permissions_id == permissions_id2).ToArray());
-            ugpmodel.PermissionsMembers.Remove(ugpmodel.PermissionsMembers.List(r => r.permissions_id == permissions_id3).ToArray());
+            _modelminiUGP.PermissionsMembers.Remove(_modelminiUGP.PermissionsMembers.List(r => r.permissions_id == permissions_id1).ToArray());
+            _modelminiUGP.PermissionsMembers.Remove(_modelminiUGP.PermissionsMembers.List(r => r.permissions_id == permissions_id2).ToArray());
+            _modelminiUGP.PermissionsMembers.Remove(_modelminiUGP.PermissionsMembers.List(r => r.permissions_id == permissions_id3).ToArray());
 
             ugp_permissionsmember permissionsmembers1 = new ugp_permissionsmember()
             {
@@ -430,7 +430,7 @@ namespace AB.Permissions.Test
                 groups_id = groups_id2,
                 permissionsmembers_allowdeny = 1
             };
-            ugpmodel.PermissionsMembers.Add(permissionsmembers1);
+            _modelminiUGP.PermissionsMembers.Add(permissionsmembers1);
             ugp_permissionsmember permissionsmembers2 = new ugp_permissionsmember()
             {
                 permissions_id = permissions_id2,
@@ -438,7 +438,7 @@ namespace AB.Permissions.Test
                 groups_id = groups_id1,
                 permissionsmembers_allowdeny = 1
             };
-            ugpmodel.PermissionsMembers.Add(permissionsmembers2);
+            _modelminiUGP.PermissionsMembers.Add(permissionsmembers2);
             ugp_permissionsmember permissionsmembers3 = new ugp_permissionsmember()
             {
                 permissions_id = permissions_id3,
@@ -446,26 +446,26 @@ namespace AB.Permissions.Test
                 groups_id = groups_id3,
                 permissionsmembers_allowdeny = 1
             };
-            ugpmodel.PermissionsMembers.Add(permissionsmembers3);
+            _modelminiUGP.PermissionsMembers.Add(permissionsmembers3);
 
             Assert.IsTrue(permissionsclient.GetUserPermissions(users_id2, modules_id1).Contains("Test_A1M1Perm1"));
             Assert.IsFalse(permissionsclient.GetUserPermissions(users_id2, modules_id1).Contains("Test_A1M1Perm2"));
             Assert.IsTrue(permissionsclient.GetUserPermissions(users_id2, modules_id1).Contains("Test_A1M1Perm3"));
 
-            ugpmodel.PermissionsMembers.Remove(permissionsmembers1);
-            ugpmodel.PermissionsMembers.Remove(permissionsmembers2);
-            ugpmodel.PermissionsMembers.Remove(permissionsmembers3);
+            _modelminiUGP.PermissionsMembers.Remove(permissionsmembers1);
+            _modelminiUGP.PermissionsMembers.Remove(permissionsmembers2);
+            _modelminiUGP.PermissionsMembers.Remove(permissionsmembers3);
         }
 
         [Test]
         public void GetUserGroups1()
         {
-            int users_id1 = ugpmodel.Users.FirstOrDefault(r => r.users_username == "Test_User1").users_id;
-            int users_id2 = ugpmodel.Users.FirstOrDefault(r => r.users_username == "Test_User2").users_id;
-            int groups_id1 = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group1").groups_id;
-            int groups_id2 = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id;
-            int groups_id3 = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group3").groups_id;
-            int groups_id4 = ugpmodel.Groups.FirstOrDefault(r => r.groups_name == "Test_Group4").groups_id;
+            int users_id1 = _modelminiUGP.Users.FirstOrDefault(r => r.users_username == "Test_User1").users_id;
+            int users_id2 = _modelminiUGP.Users.FirstOrDefault(r => r.users_username == "Test_User2").users_id;
+            int groups_id1 = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group1").groups_id;
+            int groups_id2 = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group2").groups_id;
+            int groups_id3 = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group3").groups_id;
+            int groups_id4 = _modelminiUGP.Groups.FirstOrDefault(r => r.groups_name == "Test_Group4").groups_id;
 
             Assert.IsFalse(permissionsclient.GetUserGroupsId(users_id1).Contains(groups_id1));
             Assert.IsFalse(permissionsclient.GetUserGroupsId(users_id1).Contains(groups_id2));
