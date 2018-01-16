@@ -6,7 +6,7 @@ $solutionName = "ABPermissionsLib"
 $versionMajor = "1"
 $versionMinor = "2"
 $versionBuild = GetVersionBuild
-$versionRevision = "3"
+$versionRevision = "4"
 #build version number
 $assemblyVersion = GetVersion $versionMajor $versionMinor $versionBuild $versionRevision
 $fileVersion = $assemblyVersion
@@ -41,9 +41,6 @@ $builds = @(
 		ReleaseBinExcludeProjects = @(
 			@{
 				Name = "ABPermissionsClient.Test";
-			},
-			@{
-				Name = "ABPermissionsClient.TestConsole";
 			}
 		);
 		#files to include in the release binary package
