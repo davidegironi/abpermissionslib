@@ -8,6 +8,7 @@ using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.IO;
 using System.Linq;
 
 namespace AB.Permissions.Test
@@ -20,6 +21,10 @@ namespace AB.Permissions.Test
 
         public ABPermissionsClientTest()
         {
+#if !NETFRAMEWORK
+            AppDomain.CurrentDomain.SetData("APP_CONFIG_FILE", Path.Combine(TestContext.CurrentContext.TestDirectory, "ABPermissionsClient.Test.dll.config"));
+#endif
+
             _modelminiUGP = new ABModelMiniUGP();
             permissionsclient = new ABPermissionsClient(ConfigurationManager.AppSettings["permissionsConnectionString"]);
 
