@@ -1,7 +1,7 @@
 About
 ===
 
-**ABPermissions** is a library to implement permissions helper over SQL.
+**ABPermissionsLib** provides a .NET client library for checking application permissions stored in SQL Server.
 
 ## Development
 
