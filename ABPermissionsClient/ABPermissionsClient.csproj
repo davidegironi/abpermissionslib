@@ -3,10 +3,10 @@
     <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <RootNamespace>AB.Permissions</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.3.32417.1</Version>
-    <AssemblyVersion>1.3.32417.1</AssemblyVersion>
-    <FileVersion>1.3.32417.1</FileVersion>
-    <PackageVersion>1.3.32417.1</PackageVersion>
+    <Version>1.3.32418.1</Version>
+    <AssemblyVersion>1.3.32418.1</AssemblyVersion>
+    <FileVersion>1.3.32418.1</FileVersion>
+    <PackageVersion>1.3.32418.1</PackageVersion>
     <AssemblyTitle>ABPermissionsClient</AssemblyTitle>
     <Title>Permissions Client library</Title>
     <Product>Permissions Client library</Product>
@@ -14,10 +14,10 @@
     <Authors>Davide Gironi</Authors>
     <Company>AvioBrain</Company>
     <Copyright>Copyright (c) Davide Gironi, 2015</Copyright>
-    <RepositoryUrl>https://github.com/davidegironi/abpermissions</RepositoryUrl>
+    <RepositoryUrl>https://github.com/davidegironi/abpermissionslib</RepositoryUrl>
     <PackageId>AvioBrain.PermissionsClient</PackageId>
     <PackageTags>permission, library, helper</PackageTags>
-    <PackageProjectUrl>https://github.com/davidegironi/abpermissions</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/davidegironi/abpermissionslib</PackageProjectUrl>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageIcon>ico_perlib.png</PackageIcon>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
