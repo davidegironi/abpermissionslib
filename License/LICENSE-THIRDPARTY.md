@@ -9,8 +9,8 @@ Projects scanned: 2. Package/version entries: 176.
 
 | Package | Version | Dependency type | Target framework(s) | Project(s) | NuGet license metadata | Review status |
 | --- | --- | --- | --- | --- | --- | --- |
-| AvioBrain.LinqDataModel | 1.2.32422.1 | Direct | net472, net8.0, netcoreapp3.1 | ABPermissionsClient.Test.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.ModelMiniUGP | 1.1.32422.2 | Direct | net472, net8.0, netcoreapp3.1 | ABPermissionsClient.Test.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.LinqDataModel | 1.2.32423.1 | Direct | net472, net8.0, netcoreapp3.1 | ABPermissionsClient.Test.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.ModelMiniUGP | 1.1.32423.2 | Direct | net472, net8.0, netcoreapp3.1 | ABPermissionsClient.Test.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
 | Azure.Core | 1.25.0 | Transitive | net8.0 | ABPermissionsClient.Test.csproj | MIT | NuGet expression; verify package terms |
 | Azure.Identity | 1.7.0 | Transitive | net8.0 | ABPermissionsClient.Test.csproj | MIT | NuGet expression; verify package terms |
 | EntityFramework | 6.5.2 | Transitive | net472 | ABPermissionsClient.Test.csproj | MIT | NuGet expression; verify package terms |
